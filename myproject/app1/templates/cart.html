@@ -1,0 +1,60 @@
+{% extends 'main.html' %}
+{% block content %}
+<br> <hr> <center> <h1 class="cart-title">CART DETAILS</h1> </center> <hr>
+
+<div class="cart-container">
+{% if messages %}
+<div class="container mt-3 ">
+{% for message in messages %}
+<div class="alert alert-{{message.tags}} alert-dismissible fade show" role="alert">
+{{ message }}
+<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" ></button>
+</div>
+{% endfor %}
+</div>
+{% endif %}
+
+<div class="cart-table-container">
+<table class="cart-table">
+<thead>
+<tr class="cart-table-header">
+    <th>SNO.</th>
+    <th>CATEGORY</th>
+    <th>NAME</th>
+    <th>PRICE</th>
+    <th>QUANTITY</th>
+    <th>AMOUNT</th>
+    <th>REMOVE</th>
+</tr>
+</thead>
+<tbody>
+
+{% for i in cart_data %}
+<tr class="cart-table-row {% cycle 'row-light' 'row-dark' %}">
+    <td>{{ forloop.counter }}</td>
+    <td>{{i.category}}</td>
+    <td>{{i.name}}</td>
+    <td>${{i.price}}</td>
+    <td>{{i.quantity}}</td>
+    <td>${{i.totalamount}}</td>
+    <td><a href="{% url 'removecartitem' i.id %}" class="remove-link">REMOVE</a></td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+<br>
+
+<div>
+<center>
+<div class="cart-actions">
+    <button><a href="#" class="btn">Total: ₹{{ Totalpay }}</a></button>
+    <button><a href="{% url 'checkout' %}" class="btn">Checkout</a></button>
+    <button><a href="{% url 'home' %}" class="btn">Continue Shopping</a></button>
+</div>
+</center>
+</div>
+
+{% endblock content %}
+
+

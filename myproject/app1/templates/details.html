@@ -1,0 +1,12 @@
+{% extends 'main.html' %}
+{% block content %}
+<center>
+<br> <hr> <h1>DETAILS OF PRODUCT</h1> <br> <hr>
+<div>
+  <p><strong>Category:{{ cart_item.Category }}</p>
+  <p>Name:{{ cart_item.Name }}</p>
+  <p>Desc:{{ cart_item.Desc }}</p>
+  <p>Price:{{ cart_item.Price }}</p>
+</div>
+</center>
+{% endblock content %} 

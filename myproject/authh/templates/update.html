@@ -1,0 +1,31 @@
+{% extends 'main.html' %}
+{% block content %}
+
+<div class="update-profile-container">
+    <h1 class="page-title">UPDATE YOUR PROFILE</h1>
+<form method="post" action="" class="update-form">
+{% csrf_token %}
+<div class="form-group">
+    <label for="name">NAME:</label>
+    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+</div>
+<div class="form-group">
+    <label for="email">EMAIL:</label>
+    <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+</div>
+<div class="form-group">
+    <label for="phone">MOBILE:</label>
+    <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+</div>
+<div class="form-group">
+    <label for="password">PASSWORD:</label>
+    <input type="password" id="password" name="password" placeholder="Enter your new password" required>
+</div>
+<div class="form-group">
+    <label for="profile-picture">PROFILE PICTURE:</label>
+    <input type="file" id="profile-picture" name="profile-picture">
+</div>
+    <center><button type="submit" class="btn-submit"><a href="{% url 'profile' %}">Update</a></button></center>   
+</form>
+</div>
+{% endblock content %}

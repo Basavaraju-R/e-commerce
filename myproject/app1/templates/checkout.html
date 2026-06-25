@@ -1,0 +1,70 @@
+{% extends 'main.html' %}
+{% block content %}
+
+<div class="checkout-container">
+    <h1 class="checkout-title">CHECKOUT PAGE</h1>
+    <div class="order-summary">
+    <h2>ORDER SUMMARY</h2>
+
+<table class="order-summary-table">
+<thead>
+    <tr>
+        <th>Item</th>
+        <th>Quantity</th>
+        <th>Price</th>
+    </tr>
+</thead>
+<tbody>
+{% for item in cart_data %}
+<tr>
+    <td>{{ item.name }}</td>
+    <td>{{ item.quantity }}</td>
+    <td>₹{{ item.price }}</td>
+</tr>
+{% endfor %}
+<tr class="total-row">
+    <td colspan="2">Total</td>
+    <td>₹{{ Totalpay }}</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="delivery-details">
+    <h2>Delivery Address</h2>
+<form method="post" action="">
+{% csrf_token %}
+    <textarea name="address" placeholder="Enter your delivery address here..." required></textarea>
+    <input type="text" name="pincode" placeholder="Pincode" required>
+</form>
+</div>
+
+<div class="payment-options">
+    <h2>Payment Options</h2>
+<div class="payment-methods">
+<div class="method">
+    <img src="/static/images/uploads/visa.png" alt="Visa" class="payment-logo">
+    <p>Pay with Visa</p>
+</div>
+<div class="method">
+    <img src="/static/images/uploads/master card.png" alt="MasterCard" class="payment-logo">
+    <p>Pay with Card</p>
+</div>
+<div class="method">
+    <img src="/static/images/uploads/upi.png" alt="PayPal" class="payment-logo">
+    <p>Pay with UPI</p>
+</div>
+<div class="method">
+    <img src="/static/images/uploads/cod.png" alt="Cash on Delivery" class="payment-logo">
+    <p>Cash on Delivery</p>
+</div>
+</div>
+</div>
+
+<div class="checkout-actions">
+    <button><a href="{% url 'cart' %}" class="btn-secondary">Back to Cart</a></button>
+    <button><a href="{% url 'home' %}" class="btn-secondary">Continue Shopping..</a></button>
+</div>
+<br>
+<center><button type="submit" class="btn-primary"><a href="{% url 'placeorder' %}">Place Order</a></button></center>
+</div>
+{% endblock content %}

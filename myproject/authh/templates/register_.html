@@ -1,0 +1,26 @@
+{% extends "main.html" %}
+{% block content %}
+<br>
+<div class="Register-container"> 
+<center><h1 class="register">REGISTER HERE</h1></center>
+
+{% for message in messages %}
+    {{message}}
+{% endfor %}
+
+<center>    
+<form action="" method="POST">
+{% csrf_token %}
+<table>
+<tr> <td><label>FIRST NAME :</label></td>  <td><input type="text" name="firstname" required></td> </tr>
+<tr> <td><label>LAST NAME :</label></td>  <td><input type="text" name="lastname" required></td> </tr>
+<tr> <td><label>EMAIL :</label></td>  <td><input type="email" name="email" required></td> </tr>
+<tr> <td><label>USER NAME :</label></td>  <td ><input type="text" name="username" required></td> </tr>
+<tr> <td ><label>PASSWORD :</label></td>  <td ><input type="password" name="password" required></td> </tr>
+</table>
+<br>
+    <td colspan="2" > <button type="submit" >REGISTER</button> </td>
+</form>
+</center>
+</div>
+{% endblock content %}

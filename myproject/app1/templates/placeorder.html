@@ -1,0 +1,20 @@
+{% extends 'main.html' %}
+{% block content %}
+<div class="order-confirmation-container">
+<div class="order-header">
+    <h1 class="order-success-title">🎉 YaY! Your Order Has Been Placed! 🎉</h1>
+    <p class="order-subtext">Thank you for shopping with amazon. You will receive a confirmation email shortly.</p>
+</div>
+
+<div class="order-summary">
+    <h2>Order Summary</h2>
+    <p>Order Number: <span>#123456789</span></p>
+    <p>Estimated Delivery Date: <span>April 25, 2025</span></p>
+</div>
+
+<div class="order-actions">
+    <button class="btn-primary"><a href="{% url 'track' %}">Track Your Order</a></button>
+    <button class="btn-secondary"><a href="{% url 'home' %}">Continue Shopping</a></button>
+</div>
+</div>
+{% endblock content %}

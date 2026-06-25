@@ -1,0 +1,24 @@
+{% extends "main.html" %}
+{% block content %}
+
+<div class="profile-container">
+<h1 class="profile">👤 USER PROFILE</h1>
+
+<table>
+<tr> <td>FIRST NAME:</td>  <td>{{ request.user.first_name }}</td> </tr>
+<tr> <td>LAST NAME:</td>  <td>{{ request.user.last_name }}</td> </tr>
+<tr> <td>EMAIL:</td>  <td>{{ request.user.email }}</td></tr>
+<tr> <td>USERNAME:</td>  <td>{{ request.user.username }}</td> </tr>
+<tr> <td>USER:</td>  <td>{{ request.user }}</td> </tr>
+<tr> <td>AUTHENTICATED:</td>  <td>{{ request.user.is_authenticated }}</td> </tr>
+</table>
+
+<div class="buttons-container">
+<br>
+    <a href="{% url 'update' %}" class="update-btn">UPDATE PROFILE</a>
+    <a href="{% url 'change' %}" class="change-password-btn">CHANGE PASSWORD</a>
+    <a href="{% url 'logout_' %}" class="logout-btn">LOGOUT</a>
+<br>
+</div>
+</div> 
+{% endblock content %}

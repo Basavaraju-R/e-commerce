@@ -1,0 +1,14 @@
+{% extends "main.html" %}
+{% block content %}
+<div class="login-container">
+<div class="form-card">
+    <h1 class="change">UPDATE PASSWORD</h1>
+<form method="POST">
+    {% csrf_token %}
+    <label>NEW PASSWORD</label>
+    <input type="password" name="password" required>
+    <button type="submit">UPDATE PASSWORD</button>
+</form>
+</div>
+</div>
+{% endblock content %}

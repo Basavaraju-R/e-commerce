@@ -1,0 +1,66 @@
+{% extends 'main.html' %}
+{% block content %}
+<br>
+<center>
+<div class="subnav">
+<form action="" class="nav-form">
+<input type="submit" name="t" value="TRENDING" class="btn">
+</form>
+
+<form action="" class="nav-form">
+<input type="submit" name="offer" value="OFFER" class="btn">
+</form>
+
+{% for i in cat %}
+<form action="" class="nav-form">
+    <input type="submit" name="cat_form" value="{{i|upper}}" class="btn">
+</form>
+{% endfor %}
+</div>
+</center>
+
+<div class="box-container" >
+{% for i in all_products %}
+<div class="box">
+            
+{% if trending %}
+    <h4 class="sale">HOTSALE TRENDING</h4>
+{% endif %}
+    
+{% if offer %}
+    <h4 class="trend">DISCOUNT OFFER</h4>
+{% endif %}
+    
+<img src="{{i.p_images.url}}" alt="Product Image" class="i">
+<h2 class="h3">{{i.category}}</h2>
+<h3 class="h3">{{i.name}}</h3>
+<p class="p">{{i.desc}}</p>
+<h2 class="h2">₹{{i.price}}</h2>
+    
+<div class="products-actions" style="display: flex; justify-content: space-between; gap: 10px;">
+    <button class="y" >🛒 Add to Cart</button>
+    <button class="z" >ℹ️ Details</button>
+</div>
+</div>
+{% endfor %}
+</div>  
+
+<style> 
+    .box-container .box:hover { transform: scale(1.05); box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.3); }
+    .nav-form:hover{transform: scale(1.05); box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.3); } 
+    .h3 {font-size: 18px; color: black; margin-bottom: 5px;}
+    .btn {font-weight: bold; color: black; background-color: yellow}
+    .y{flex: 1; padding: 10px; background-color: rgb(62, 235, 91); color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 14px;}
+    .z{flex: 1; padding: 10px; background-color: #3eb4eb; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 14px;}
+    .p{font-size: 14px; color: #666; margin-bottom: 10px;}
+    .h2{color: red; font-size: 18px; margin-bottom: 20px;}
+    .sale{color: red; margin-bottom: 10px;}
+    .nav-form{display: inline-block;}
+    .trend{color: rgb(50, 38, 211); margin-bottom: 10px;}
+    .i{width: 100%; height: 200px; object-fit: cover; margin-bottom: 15px;}
+    .products-actions{display: flex; justify-content: space-between; gap: 10px;}
+    .box-container{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 20px;}
+    .box{background-color: white; border: 1px solid #ccc; border-radius: 10px; box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2); overflow: hidden; text-align: center; padding: 15px; transition: transform 0.3s ease, box-shadow 0.3s ease;}
+</style>
+
+{% endblock content %}

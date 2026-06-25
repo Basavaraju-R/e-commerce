@@ -1,0 +1,69 @@
+<nav style="display: flex; justify-content: space-between; align-items: center;">
+<div class="logo">
+<img class="img" src="https://www.shutterstock.com/shutterstock/photos/2292992631/display_1500/stock-vector-chattogram-bangladesh-april-amazon-amazon-logo-amazon-short-logo-amazon-logo-mark-2292992631.jpg" width="200px" height="95px"/>
+</div>
+
+<div class="links"> 
+<ul style="display: flex; gap: 40px; list-style: none; align-items: center; ">
+<li><button style="background-color: rgb(0, 255, 255); border-radius:20px; width:95px;"><a href="{% url 'home' %}" style="color: black;">HOME🏠</a></button></li>
+
+<li>
+    <select name="ELECTRONICS" id="electronics" onchange="location = this.value;">
+        <option value="#">ELECTRONICS 📱</option>
+        <option value="{% url 'mobile' %}">Mobile📱</option>
+        <option value="{% url 'smartwatch' %}">Smart watch⌚</option>
+        <option value="{% url 'laptop' %}">laptop💻</option>
+        <option value="{% url 'appliances' %}">Appliances🛠️</option>
+    </select>
+</li>
+<li>
+    <select name="SPORTS" id="sports" onchange="location = this.value;">
+        <option value="#">SPORTS ⚽</option>
+        <option value="{% url 'cycling' %}">cycling🚴‍♂️</option>
+        <option value="{% url 'indoor' %}">indoor🎲</option>
+        <option value="{% url 'outdoor' %}">outdoor🏈</option>
+        <option value="{% url 'yoga' %}">yoga🧘</option>
+    </select>
+</li>
+<li>
+    <select name="FASHION" id="fashion" onchange="location = this.value;">
+        <option value="#">FASHION 👗</option>
+        <option value="{% url 'haircare' %}">haircare💇‍♀️</option>
+        <option value="{% url 'skincare' %}">skincare🧴</option>
+        <option value="{% url 'creams' %}">creams🧴</option>
+        <option value="{% url 'essentials' %}">essentials👗</option>
+    </select>
+</li>
+<li>
+    <select name="FURNITURE" id="furniture" onchange="location = this.value;">
+        <option value="#">FURNITURE 🪑</option>
+        <option value="{% url 'sofas' %}">sofas🛋️</option>
+        <option value="{% url 'chairs' %}">chairs🪑</option>
+        <option value="{% url 'wardrobes' %}">wardrobes🧳</option>
+        <option value="{% url 'table' %}">table🔲</option>
+    </select>
+</li>
+
+<div class="links">      
+    <form action=""> 
+        <input type="text" name="q" style="width: 160px;" placeholder="search products📸">  
+        <input type="submit" value="🔍"> 
+    </form>   
+</div>
+
+<li>
+    <select name="login" id="login" onchange="location = this.value;">
+        <option value="#">LOGIN 👤</option>
+        <option value="{% url 'login_' %}">LOGIN👤</option>
+        <option value="{% url 'register_' %}">REGISTER✍️</option>
+        <option value="{% url 'profile' %}">PROFILE✏️{{request.user.first_name}})</option>
+        <option value="{% url 'cart' %}">CART🛒({{count_}})</option>        
+        <option value="{% url 'logout_' %}">LOGOUT🔒</option>
+        <option value="{% url 'account' %}">ACCOUNT👤</option>
+    </select>
+</li>
+
+</ul>
+</div>
+</nav>
+

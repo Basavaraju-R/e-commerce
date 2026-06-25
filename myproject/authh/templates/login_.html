@@ -1,0 +1,33 @@
+{% extends "main.html" %}
+{% block content %}
+<br> <br>
+<div class="login-container">
+<center> <h1 class="login">LOGIN</h1> </center>
+{% for message in messages %}
+    {{message}}
+{% endfor %}
+
+<form method="POST">
+{% csrf_token %}
+<table >
+<tbody>
+<tr>
+    <td>USER NAME:</td>
+    <td> <input type="text" name="username" style="width: 100%;" required> </td>
+</tr>
+<tr>
+    <td>PASSWORD:</td>
+    <td> <input type="password" name="password" style="width: 100%;" required> </td>
+</tr>
+</tbody>
+</table>
+<br>
+<tr>
+    <td colspan="2"> <button type="submit">LOGIN</button> </td>
+</tr>
+</form>
+
+{% comment %} <h2>user = {{ request.user }}</h2>
+<h2>{{ request.user.is_authenticated }}</h2> {% endcomment %}
+</div>
+{% endblock content %}
